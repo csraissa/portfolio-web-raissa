@@ -1,0 +1,194 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ESTILO GERAL DO SITE */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #121429; /* fundo escuro */
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+/* MENU FIXO NO TOPO */
+header {
+    background-color: #020617;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    border-bottom: 3px solid #22d3ee;
+    z-index: 1000;
+}
+
+nav {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav a {
+    color: #e5e7eb;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+/* CORES NO ESTILO DO JOGO TETRIS  */
+nav a:nth-child(1):hover { background-color: #22c55e; }
+nav a:nth-child(2):hover { background-color: #3b82f6; }
+nav a:nth-child(3):hover { background-color: #eab308; }
+nav a:nth-child(4):hover { background-color: #ef4444; }
+nav a:nth-child(5):hover { background-color: #8644ef; }
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    padding: 100px 20px 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+/* TÍTULOS */
+h1 {
+    margin-bottom: 20px;
+    color: #22d3ee;
+}
+
+/* SEÇÕES */
+section {
+    background-color: #020617;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 6px solid #22d3ee;
+}
+
+/* FORMULÁRIO */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 15px;
+}
+
+input, textarea {
+    margin-top: 5px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #22c55e;
+    color: #020617;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #16a34a;
+}
+
+
+/* OUTROS DETALHES - ANIMAÇÃO DE ENTRADA - TELA INICIAL */
+@keyframes entradaGame {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ESTILO ESPECÍFICO DA PÁGINA INICIAL */
+.inicio {
+    text-align: center;
+    animation: entradaGame 1.2s ease-out;
+}
+
+/* TÍTULO PRINCIPAL */
+.inicio h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: #22c55e;
+}
+
+/* SUBTÍTULO */
+.inicio h2 {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    color: #3b82f6;
+}
+
+/* BLOCO DECORATIVO ESTILO GAME */
+.blocos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.bloco {
+    width: 50px;
+    height: 50px;
+    animation: piscar 1.5s infinite alternate;
+}
+
+/* COLORIDINHO ESTILO JOGO TETRIS */
+.bloco.verde { background-color: #22c55e; }
+.bloco.azul { background-color: #3b82f6; }
+.bloco.amarelo { background-color: #eab308; }
+.bloco.vermelho { background-color: #ef4444; }
+.bloco.lilas { background-color: #8644ef; }
+.bloco.limao { background-color: #a6e257; }
+.bloco.rosa { background-color: #f375ed; }
+
+/* ANIMAÇÃO DE MOVIMENTO DOS BLOCOS */
+@keyframes flutuar {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* BLOCOS COM MOVIMENTO */
+.bloco {
+    width: 50px;
+    height: 50px;
+    animation: flutuar 2.5s ease-in-out infinite;
+}
+
+.bloco:nth-child(1) { animation-delay: 0s; }
+.bloco:nth-child(2) { animation-delay: 0.3s; }
+.bloco:nth-child(3) { animation-delay: 0.6s; }
+.bloco:nth-child(4) { animation-delay: 0.9s; }
+.bloco:nth-child(5) { animation-delay: 1.2s; }
+.bloco:nth-child(6) { animation-delay: 1.5s; }
+.bloco:nth-child(7) { animation-delay: 1.8s; }
+
+
+/* DESTACAR - LINK ATIVO DO MENU */
+nav a.ativo {
+    background-color: #22c55e; /* verde gamer */
+    color: #020617;
+}
